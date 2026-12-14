@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore B2B steel pricing decisions on versioned synthetic data."><title>SteelPricing Intelligence Studio</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.mjs"></script></head>
+<body><header><a class="brand" href="/">SteelPricing <span>Intelligence Studio</span></a><nav aria-label="Workspace"><a href="#scenario">Scenario</a><a href="#demand">Demand</a><a href="#models">Model evidence</a></nav><a href="https://github.com/Simo-Mesbahi/steelpricing-intelligence-studio">GitHub ↗</a></header>
+<main><div class="page-heading"><div><h1>Pricing workspace</h1><p>Compare a steel quote with a constrained, model-driven recommendation.</p></div><span class="status">Synthetic commercial data</span></div>
+<p id="status" role="status">Loading model artifacts…</p>
+<div class="workspace" id="workspace" hidden>
+<section id="scenario" class="card"><h2>Quote scenario</h2><form id="quote">
+<label>Market price · €/t<input name="market" type="number" min="100" max="5000" value="880" required></label>
+<label>Unit cost · €/t<input name="cost" type="number" min="1" max="5000" value="710" required></label>
+<label>Volume · tonnes<input name="volume" type="number" min="10" max="200" value="72" required></label>
+<label>Lead time · days<input name="lead" type="number" min="2" max="18" value="8" required></label>
+<label>Customer profile<select name="segment"><option value="0">Spot buying</option><option value="1" selected>Recurring orders</option><option value="2">Framework agreement</option></select></label>
+<button type="submit">Calculate quote</button></form></section>
+<section class="card result" aria-live="polite"><div class="result-heading"><h2>Recommended quote</h2><span class="status">8% margin floor</span></div>
+<p id="no-quote" hidden>No price meets the margin floor within the permitted market band.</p><div id="quote-results"><p class="headline"><strong id="price"></strong><span> / tonne</span></p>
+<div class="metrics"><div><span>Acceptance probability</span><strong id="probability"></strong></div><div><span>Gross margin rate</span><strong id="margin"></strong></div><div><span>Expected contribution</span><strong id="contribution"></strong></div><div><span>Baseline contribution</span><strong id="baseline"></strong></div></div><p id="constraints"></p></div></section>
+<section id="demand" class="card wide"><div class="result-heading"><div><h2>Demand backtest</h2><p>18 held-out months, simulated tonnes.</p></div><div class="legend"><span>Observed</span><span>Forecast</span></div></div><div id="chart" class="chart" role="img"></div><p id="demand-label"></p></section>
+<section id="models" class="card wide"><div class="result-heading"><h2>Model evidence</h2><a href="/evidence/bundle.json" download>Download release JSON ↓</a></div><div class="scroll"><table><thead><tr><th>Model</th><th>Holdout evaluation</th><th>Artifact SHA-256</th></tr></thead><tbody id="evidence"></tbody></table></div><p>Expected contribution uses simulated commercial events generated with a fixed seed.</p></section>
+</div><footer><span>SteelPricing Intelligence Studio</span><a href="https://enterprise-mlops-control-platform.pages.dev">Enterprise MLOps Control Platform ↗</a></footer>
+</main></body></html>
