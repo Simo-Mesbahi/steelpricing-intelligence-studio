@@ -36,3 +36,18 @@ test("all feasible recommendations respect constraints and beat the feasible bas
     assert.ok(result.expected_contribution >= result.baseline.expected_contribution - 1e-8);
   }
 });
+
+test("the public pricing endpoint returns the same score and rejects invalid bodies", async () => {
+  const {default: worker} = await import("../build/worker.mjs");
+  const url = "https://steelpricing.test/api/v1/price";
+  const request = body => new Request(url, {method:"POST", headers:{"Content-Type":"application/json"}, body});
+  const payload = {market_price:880,unit_cost:710,volume_tonnes:72,lead_days:8,profile:1};
+  const response = await worker.fetch(request(JSON.stringify(payload)));
+  assert.equal(response.status,200);
+  const output = await response.json();
+  assert.equal(output.artifact_sha256,entries.get("pricing-optimization").manifest.artifact_sha256);
+  assert.deepEqual(output.result,score(optimize,[880,710,.72,.8,1,0]));
+  assert.equal((await worker.fetch(request(JSON.stringify({...payload,profile:9})))).status,422);
+  assert.equal((await worker.fetch(request("x".repeat(1025)))).status,413);
+  assert.equal((await worker.fetch(new Request(url))).status,405);
+});

@@ -19,10 +19,12 @@ The commercial policy uses an 8% margin floor and a price band from 15% below to
 ~~~sh
 python -m pip install -r requirements.txt
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/train.py --commit "$(git rev-parse HEAD)"
-node --test tests/release.mjs
 node scripts/package.mjs
+node --test tests/release.mjs
 ~~~
 
 The exchange publishes five candidate manifests with the dataset digest, producer commit, evaluation protocol and exact artifact bytes. The browser runs numeric JSON artifacts. The app uses public read-only assets and computes scenario inputs in the browser.
 
 The elasticity result characterizes the designed experiment. The optimizer benchmark estimates expected contribution with the quote model. Commercial impact and calibration on actual customer decisions require business data.
+
+The public read-only pricing API accepts a JSON POST at /api/v1/price. The fields are market_price, unit_cost, volume_tonnes, lead_days and profile (0, 1 or 2). The response includes the artifact SHA-256, recommendation, constraints and comparison quote.

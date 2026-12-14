@@ -21,5 +21,5 @@ jobs:
           node-version: "24"
       - run: pip install -r requirements.txt
       - run: python scripts/train.py --commit "$GITHUB_SHA"
-      - run: node --test tests/release.mjs
       - run: node scripts/package.mjs && node --check build/worker.mjs
+      - run: node --test tests/release.mjs

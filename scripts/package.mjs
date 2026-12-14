@@ -9,4 +9,5 @@ for (const [route,file,type] of [
 ]) {
   assets[route] = [type,readFileSync(file,"utf8")];
 }
-writeFileSync(destination, "const assets = " + JSON.stringify(assets) + ";\n" + readFileSync("web/worker.mjs","utf8"));
+const scorer = readFileSync("web/scoring.mjs","utf8").replace("export function score(", "function score(");
+writeFileSync(destination, "const assets = " + JSON.stringify(assets) + ";\n" + scorer + "\n" + readFileSync("web/worker.mjs","utf8"));
